@@ -4,6 +4,30 @@ Instructions for AI coding assistants and developers working on the hermes-agent
 
 **Never give up on the right solution.**
 
+## Personal Fork Guardrails
+
+This checkout may be used from Oliver's personal fork. These rules are local
+development guardrails; they do not change Hermes' upstream contribution
+rubric below.
+
+- Keep `main` clean and tracking `origin/main`. Use it only for official
+  Hermes updates.
+- Do not write feature or bug-fix code directly on `main`.
+- Start personal work from fresh upstream state:
+  `git switch main && git pull --ff-only origin main`.
+- Create a task branch for every change:
+  `git switch -c <type>/<short-description>`.
+- Push personal branches to `fork`, not `origin`:
+  `git push -u fork <branch>`.
+- Before rebasing or force-pushing, state the current branch, upstream base,
+  and reason. Use `--force-with-lease`, never plain `--force`.
+- Before ending work, return the checkout to `main` unless the user explicitly
+  asks to stay on the task branch.
+- For Hermes updates, run `git status --short --branch` first, then update with
+  `git pull --ff-only origin main` and `hermes update`.
+- If BMAD workflows are used, treat `docs/project-context.md` as the local
+  project constitution and reconcile it with this file before editing code.
+
 ## What Hermes Is
 
 Hermes is a personal AI agent that runs the same agent core across a CLI, a

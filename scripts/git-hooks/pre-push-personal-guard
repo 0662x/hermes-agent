@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+remote_name="${1:-}"
+remote_url="${2:-}"
+
+if [[ "$remote_name" == "origin" ]]; then
+  cat >&2 <<MSG
+Blocked: this checkout treats origin as read-only upstream.
+Push personal branches to fork instead:
+
+  git push -u fork <branch>
+
+Remote URL: $remote_url
+MSG
+  exit 1
+fi
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_ref" in
+    refs/heads/main|refs/heads/master)
+      cat >&2 <<MSG
+Blocked: do not push $local_ref from this checkout.
+Keep main tracking origin/main and do personal work on task branches.
+MSG
+      exit 1
+      ;;
+  esac
+done
+
+exit 0
+
